@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Legal Lense
 
 **Agentic AI that turns legal documents into plain-language, risk-checked reports.**
@@ -190,4 +190,4 @@ Sign up, sign in (username or email), "keep me signed in", forgot/reset password
 MIT © Akash J
 =======
 # Legal-Lense
->>>>>>> 4780a980600628813234bdffc7a3b7cff269e1c1
+
