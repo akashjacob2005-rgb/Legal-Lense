@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        WITH_ML: ${WITH_ML:-false}
+    ports:
+      - "8000:8000"
+    env_file: backend/.env
+    environment:
+      USE_LEGALBERT: ${WITH_ML:-false}
+    volumes:
+      - lense-data:/app/data   # keeps report history across restarts
+    restart: unless-stopped
+
+volumes:
+  lense-data:

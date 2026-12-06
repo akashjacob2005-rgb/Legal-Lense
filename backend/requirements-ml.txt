@@ -1,0 +1,8 @@
+# Optional heavy extras: LegalBERT clause tagging and the deep-learning OCR engines.
+# Without these the app still works, using keyword tagging and Tesseract only.
+-r requirements.txt
+torch>=2.2
+transformers>=4.40
+python-doctr[torch]>=0.9
+paddlepaddle>=2.6
+paddleocr>=2.8

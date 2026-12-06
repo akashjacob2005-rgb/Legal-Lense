@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* `dark:` utilities follow the .dark class on <html>, set by ThemeProvider. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic colours. Components only use these names (bg-paper, text-ink, bg-navy…),
+   so the whole app switches theme by redefining them under .dark below. */
+@theme {
+  --color-paper: #f7f5f0;      /* page background */
+  --color-surface: #ffffff;    /* cards, inputs */
+  --color-sand: #ebe5da;       /* borders, subtle fills */
+  --color-ink: #161c2e;        /* body text */
+  --color-navy: #1d2d5f;       /* brand / primary action */
+  --color-navy-dark: #142050;  /* primary hover */
+  --color-on-navy: #f7f5f0;    /* text on primary */
+  --color-gold: #b8862f;       /* accent */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+}
+
+.dark {
+  --color-paper: #0a0e1a;
+  --color-surface: #111729;
+  --color-sand: #222b44;
+  --color-ink: #e6e9f2;
+  --color-navy: #a9bcff;
+  --color-navy-dark: #c8d4ff;
+  --color-on-navy: #0a0e1a;
+  --color-gold: #e5c07b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-ink antialiased transition-colors duration-300;
+  font-feature-settings: "cv11", "ss01";
+  /* soft brand glow behind everything */
+  background-image:
+    radial-gradient(60rem 32rem at 0% -10%, color-mix(in oklab, var(--color-navy) 10%, transparent), transparent 70%),
+    radial-gradient(45rem 28rem at 100% 0%, color-mix(in oklab, var(--color-gold) 10%, transparent), transparent 70%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-navy) 25%, transparent);
+}
+
+/* Shared building blocks */
+@utility card {
+  @apply rounded-2xl border border-sand bg-surface/80 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.12)] backdrop-blur-sm dark:shadow-[0_1px_2px_rgba(0,0,0,0.3),0_12px_32px_-16px_rgba(0,0,0,0.6)];
+}
+
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 font-semibold text-on-navy shadow-lg shadow-navy/20 transition hover:-translate-y-px hover:bg-navy-dark hover:shadow-navy/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy active:translate-y-0 disabled:pointer-events-none disabled:opacity-50;
+}
+
+@utility btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-sand bg-surface/60 px-5 py-3 font-semibold text-ink transition hover:border-navy/30 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy;
+}
+
+@utility text-gradient {
+  @apply bg-linear-to-r from-navy via-navy to-gold bg-clip-text text-transparent;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+  details > :not(summary) {
+    display: block !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
