@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Legal Lense
 
 **Agentic AI that turns legal documents into plain-language, risk-checked reports.**
@@ -147,7 +148,7 @@ backend/legal_lense/
   pipeline.py    end-to-end orchestration
   storage.py     SQLite cache and history
   api.py         FastAPI app
-frontend/src/    React 19 + Tailwind 4: upload, report, history
+frontend/src/    React 19 + Tailwind 4: sign-in, upload, report, history, account; light and dark themes
 ```
 
 ## Configuration
@@ -156,22 +157,37 @@ All settings are environment variables; see [`backend/.env.example`](backend/.en
 `GEMINI_API_KEY`, `GEMINI_MODEL` (default `gemini-2.5-flash`), `OCR_ENGINES`, `OCR_STRATEGY` (`best`/`first`),
 `USE_LEGALBERT`, `CONTEXT_BUDGET_CHARS`, `MAX_UPLOAD_MB`.
 
+## Accounts
+
+Analysing documents and viewing reports require an account, and each user sees only their own reports.
+Sign up, sign in (username or email), "keep me signed in", forgot/reset password and change password are built in.
+
+- Passwords are hashed with scrypt; sessions are random tokens in an HttpOnly, SameSite=Lax cookie, stored hashed.
+- Failed sign-ins are rate-limited; a password reset or change signs out the account's other sessions.
+- Reports saved before accounts existed are given to the first account created.
+- **Password reset email is not wired up yet.** The reset link is printed in the backend log. For local use,
+  set `AUTH_DEV_RESET_LINKS=true` to also show it on the "forgot password" page. Set `COOKIE_SECURE=true` behind HTTPS.
+
 ## Limitations
 
 - Not legal advice. The tool can miss or misread clauses; the report says so on every page.
 - Severity labels come from the LLM; only the score's arithmetic is deterministic.
 - Grounding proves a quote exists in the document, not that the explanation of it is correct.
 - English documents only. OCR quality depends on scan quality.
-- Uploaded files are processed in memory and not stored; reports are stored in SQLite without user accounts,
-  so a multi-user deployment would need authentication.
+- Uploaded files are processed in memory and not stored; reports are stored per user in SQLite.
+- Password-reset emails are not sent yet (the link goes to the server log), and the sign-in rate limit is in memory,
+  so it resets on restart and is per process.
 
 ## Roadmap
 
 - An evaluation set of annotated contracts to measure risk-detection precision and recall
 - Chunked map-reduce summarisation for very long documents
 - Clause-level Q&A over a document (RAG)
-- User accounts and per-user history
+- Sending password-reset emails (SMTP or a mail API)
 
 ## License
 
 MIT © Akash J
+=======
+# Legal-Lense
+>>>>>>> 4780a980600628813234bdffc7a3b7cff269e1c1

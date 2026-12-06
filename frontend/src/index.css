@@ -77,6 +77,15 @@ body {
 }
 
 @media print {
+  :root, .dark {
+    --color-paper: #ffffff;
+    --color-surface: #ffffff;
+    --color-sand: #e5e5e5;
+    --color-ink: #111111;
+    --color-navy: #1d2d5f;
+    --color-navy-dark: #142050;
+    --color-on-navy: #ffffff;
+  }
   .no-print {
     display: none !important;
   }

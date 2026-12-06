@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { useNavigate } from "react-router-dom";
-import { AlertCircle, FileText, Loader2, Upload, X } from "lucide-react";
+import { AlertCircle, CheckCircle2, FileText, Lock, Upload, X } from "lucide-react";
+import { Spinner } from "../components/ui";
 import { analyzeDocument } from "../lib/api";
 
 const MAX_MB = 20;
@@ -61,20 +62,37 @@ export default function AnalyzePage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-5 py-14">
-      <h1 className="font-serif text-3xl font-bold text-navy">Analyse a document</h1>
-      <p className="mt-2 text-ink/70">PDF, Word, text, or a photo of a printed page. Up to {MAX_MB} MB.</p>
+    <div className="mx-auto max-w-2xl animate-fade-up px-5 py-14">
+      <p className="text-sm font-semibold uppercase tracking-wider text-gold">New report</p>
+      <h1 className="mt-1 font-serif text-4xl font-bold tracking-tight">Analyse a document</h1>
+      <p className="mt-2 text-ink/65">PDF, Word, text, or a photo of a printed page. Up to {MAX_MB} MB.</p>
 
-      <div className="mt-8 rounded-2xl border border-sand bg-white p-6 shadow-sm">
+      <div className="card mt-8 p-6 sm:p-8">
         {busy ? (
-          <div className="py-10 text-center" role="status" aria-live="polite">
-            <Loader2 className="mx-auto h-10 w-10 animate-spin text-navy" aria-hidden />
-            <p className="mt-4 font-semibold text-navy">{STAGES[stage]}</p>
-            <p className="mt-1 text-sm text-ink/60">This usually takes 20–60 seconds.</p>
-            <ol className="mx-auto mt-6 max-w-sm space-y-1 text-left text-sm">
+          <div className="py-8 text-center" role="status" aria-live="polite">
+            <div className="relative mx-auto h-20 w-20">
+              <span className="absolute inset-0 animate-ping rounded-full bg-navy/15" />
+              <span className="relative grid h-20 w-20 place-items-center rounded-full bg-navy/10 text-navy">
+                <Spinner className="h-9 w-9" />
+              </span>
+            </div>
+            <p className="mt-6 text-lg font-semibold">{STAGES[stage]}</p>
+            <p className="mt-1 text-sm text-ink/55">This usually takes 20–60 seconds.</p>
+            <div className="mx-auto mt-6 h-1.5 max-w-sm overflow-hidden rounded-full bg-sand">
+              <div className="h-full rounded-full bg-linear-to-r from-navy to-gold transition-all duration-1000"
+                   style={{ width: `${((stage + 1) / STAGES.length) * 90}%` }} />
+            </div>
+            <ol className="mx-auto mt-6 max-w-sm space-y-2.5 text-left text-sm">
               {STAGES.map((s, i) => (
-                <li key={s} className={i <= stage ? "text-navy" : "text-ink/40"}>
-                  {i < stage ? "✓" : i === stage ? "•" : "○"} {s.replace("…", "")}
+                <li key={s} className={`flex items-center gap-2.5 transition-colors ${i <= stage ? "text-ink" : "text-ink/35"}`}>
+                  {i < stage ? (
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" aria-hidden />
+                  ) : i === stage ? (
+                    <Spinner className="h-4 w-4 shrink-0 text-navy" />
+                  ) : (
+                    <span className="h-4 w-4 shrink-0 rounded-full border-2 border-current" aria-hidden />
+                  )}
+                  {s.replace("…", "")}
                 </li>
               ))}
             </ol>
@@ -83,24 +101,34 @@ export default function AnalyzePage() {
           <>
             <div
               {...getRootProps()}
-              className={`cursor-pointer rounded-xl border-2 border-dashed p-10 text-center transition ${
-                isDragActive ? "border-navy bg-sand" : "border-ink/20 hover:bg-paper"
+              className={`group cursor-pointer rounded-2xl border-2 border-dashed p-12 text-center transition ${
+                isDragActive ? "scale-[1.01] border-navy bg-navy/5" : "border-ink/15 hover:border-navy/40 hover:bg-paper/60"
               }`}
             >
               <input {...getInputProps()} aria-label="Choose a document" />
-              <Upload className="mx-auto h-10 w-10 text-navy" aria-hidden />
-              <p className="mt-3 font-semibold">{isDragActive ? "Drop it here" : "Drop a file here, or click to browse"}</p>
-              <p className="text-sm text-ink/60">.pdf · .docx · .txt · .png · .jpg</p>
+              <span className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-navy text-on-navy shadow-lg shadow-navy/25 transition group-hover:-translate-y-1">
+                <Upload className="h-7 w-7" aria-hidden />
+              </span>
+              <p className="mt-5 text-lg font-semibold">{isDragActive ? "Drop it here" : "Drop a file here, or click to browse"}</p>
+              <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+                {[".pdf", ".docx", ".txt", ".png", ".jpg"].map((x) => (
+                  <span key={x} className="rounded-md bg-sand/70 px-2 py-0.5 font-mono text-xs text-ink/60">{x}</span>
+                ))}
+              </div>
             </div>
 
             {file && (
-              <div className="mt-4 flex items-center justify-between rounded-lg bg-paper px-4 py-3 text-sm">
-                <span className="flex items-center gap-2 truncate">
-                  <FileText className="h-4 w-4 shrink-0 text-navy" aria-hidden />
-                  <span className="truncate">{file.name}</span>
-                  <span className="text-ink/50">({(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+              <div className="mt-4 flex animate-fade-up items-center justify-between gap-3 rounded-xl border border-sand bg-paper/70 px-4 py-3 text-sm">
+                <span className="flex min-w-0 items-center gap-3">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-navy/10 text-navy">
+                    <FileText className="h-4 w-4" aria-hidden />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate font-semibold">{file.name}</span>
+                    <span className="text-xs text-ink/50">{(file.size / 1024 / 1024).toFixed(2)} MB</span>
+                  </span>
                 </span>
-                <button onClick={() => setFile(null)} aria-label="Remove file" className="rounded p-1 hover:bg-sand">
+                <button onClick={() => setFile(null)} aria-label="Remove file" className="rounded-lg p-2 text-ink/50 transition hover:bg-sand hover:text-ink">
                   <X className="h-4 w-4" />
                 </button>
               </div>
@@ -109,7 +137,7 @@ export default function AnalyzePage() {
             <button
               onClick={start}
               disabled={!file}
-              className="mt-6 w-full rounded-lg bg-navy py-3 font-semibold text-paper transition hover:bg-navy-dark disabled:cursor-not-allowed disabled:bg-ink/30"
+              className="btn-primary mt-6 w-full"
             >
               Analyse
             </button>
@@ -117,13 +145,14 @@ export default function AnalyzePage() {
         )}
 
         {error && (
-          <p className="mt-4 flex items-start gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-800" role="alert">
+          <p className="mt-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-200" role="alert">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {error}
           </p>
         )}
       </div>
-      <p className="mt-4 text-xs text-ink/50">
-        Your file is processed to produce the report and is not stored; only the report is saved to your history.
+      <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-ink/50">
+        <Lock className="h-3.5 w-3.5" aria-hidden />
+        Your file is processed and not stored. Only the report is saved, privately, to your account.
       </p>
     </div>
   );

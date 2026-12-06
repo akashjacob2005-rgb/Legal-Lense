@@ -1,9 +1,9 @@
 import { BadgeCheck, Lightbulb } from "lucide-react";
 
 const SEVERITY = {
-  High: "border-red-500 bg-red-50 text-red-800",
-  Medium: "border-amber-500 bg-amber-50 text-amber-800",
-  Low: "border-emerald-500 bg-emerald-50 text-emerald-800",
+  High: "border-red-500 bg-red-50 text-red-800 dark:bg-red-500/10 dark:text-red-200",
+  Medium: "border-amber-500 bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-200",
+  Low: "border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200",
 };
 const ORDER = { High: 0, Medium: 1, Low: 2 };
 
@@ -18,14 +18,14 @@ export default function RiskList({ risks }) {
   return (
     <ol className="space-y-4">
       {sorted.map((r) => (
-        <li key={`${r.clause_index}-${r.quote.slice(0, 40)}`} className={`rounded-lg border-l-4 p-4 ${SEVERITY[r.severity]}`}>
+        <li key={`${r.clause_index}-${r.quote.slice(0, 40)}`} className={`rounded-xl border-l-4 p-4 transition hover:shadow-md ${SEVERITY[r.severity]}`}>
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide">
             <span>{r.severity}</span>
             <span className="opacity-50">·</span>
             <span>{r.risk_type}</span>
-            {r.category && <span className="rounded bg-white/70 px-2 py-0.5 normal-case">{pretty(r.category)}</span>}
+            {r.category && <span className="rounded bg-surface/70 px-2 py-0.5 normal-case">{pretty(r.category)}</span>}
             {r.verified && (
-              <span className="ml-auto flex items-center gap-1 normal-case text-emerald-700" title="This exact text was found in your document">
+              <span className="ml-auto flex items-center gap-1 normal-case text-emerald-700 dark:text-emerald-300" title="This exact text was found in your document">
                 <BadgeCheck className="h-4 w-4" aria-hidden /> Found in document{r.clause_index != null && `, clause ${r.clause_index}`}
               </span>
             )}

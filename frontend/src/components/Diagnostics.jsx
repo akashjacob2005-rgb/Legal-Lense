@@ -31,7 +31,7 @@ export default function Diagnostics({ d }) {
           {Object.entries(categories)
             .sort((a, b) => b[1] - a[1])
             .map(([name, n]) => (
-              <span key={name} className="rounded-full bg-sand px-3 py-1">
+              <span key={name} className="rounded-full bg-sand/70 px-3 py-1">
                 {name.replaceAll("_", " ")} · {n}
               </span>
             ))}

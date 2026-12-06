@@ -24,13 +24,13 @@ export default function RiskGauge({ score, band }) {
 
   return (
     <figure className="text-center">
-      <svg viewBox="0 0 200 118" className="mx-auto w-full max-w-[240px]" role="img"
+      <svg viewBox="0 0 200 118" className="mx-auto w-full max-w-[240px] text-ink" role="img"
            aria-label={`Risk score ${value} out of 100, ${band}`}>
         {BANDS.map((b) => (
           <path key={b.from} d={arc(100, 100, 80, b.from, b.to)} stroke={b.color} strokeWidth="18" fill="none" opacity="0.9" />
         ))}
-        <line x1="100" y1="100" x2={nx} y2={ny} stroke="#1b2236" strokeWidth="4" strokeLinecap="round" />
-        <circle cx="100" cy="100" r="7" fill="#1b2236" />
+        <line x1="100" y1="100" x2={nx} y2={ny} stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+        <circle cx="100" cy="100" r="7" fill="currentColor" />
       </svg>
       <figcaption>
         <span className="text-4xl font-bold" style={{ color }}>{value}</span>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { AlertTriangle, ArrowLeft, Info, Loader2, Printer } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Info, Printer } from "lucide-react";
+import { PageLoader } from "../components/ui";
 import { getDocument } from "../lib/api";
 import RiskGauge from "../components/RiskGauge";
 import RiskList from "../components/RiskList";
@@ -8,8 +9,8 @@ import Diagnostics from "../components/Diagnostics";
 
 function Card({ title, children, className = "" }) {
   return (
-    <section className={`rounded-2xl border border-sand bg-white p-6 shadow-sm ${className}`}>
-      {title && <h2 className="mb-4 font-serif text-xl font-bold text-navy">{title}</h2>}
+    <section className={`card p-6 ${className}`}>
+      {title && <h2 className="mb-4 font-serif text-xl font-bold">{title}</h2>}
       {children}
     </section>
   );
@@ -30,41 +31,41 @@ export default function ReportPage() {
   if (error) {
     return (
       <div className="mx-auto max-w-2xl px-5 py-16 text-center">
-        <p className="text-red-700">{error}</p>
-        <Link to="/analyze" className="mt-4 inline-block font-semibold text-navy underline">Analyse a document</Link>
+        <p className="text-red-600 dark:text-red-300">{error}</p>
+        <Link to="/history" className="btn-ghost mt-6">Back to your reports</Link>
       </div>
     );
   }
   if (!result) {
-    return <Loader2 className="mx-auto mt-24 h-8 w-8 animate-spin text-navy" aria-label="Loading report" />;
+    return <PageLoader label="Loading report" />;
   }
 
   const r = result.report;
   return (
-    <div className="mx-auto max-w-6xl px-5 py-10">
+    <div className="mx-auto max-w-6xl animate-fade-up px-5 py-10">
       <div className="no-print mb-6 flex items-center justify-between">
         <Link to="/history" className="flex items-center gap-1 text-sm font-semibold text-navy hover:underline">
           <ArrowLeft className="h-4 w-4" aria-hidden /> All reports
         </Link>
-        <button onClick={() => window.print()} className="flex items-center gap-2 rounded-lg border border-navy/30 px-4 py-2 text-sm font-semibold text-navy hover:bg-sand">
+        <button onClick={() => window.print()} className="btn-ghost px-4 py-2 text-sm">
           <Printer className="h-4 w-4" aria-hidden /> Print or save as PDF
         </button>
       </div>
 
       <header className="mb-8">
-        <p className="text-sm text-ink/60">
+        <p className="text-sm text-ink/55">
           {result.filename} · {new Date(result.created_at).toLocaleString()}
           {result.cached && " · loaded from history"}
         </p>
-        <h1 className="mt-1 font-serif text-3xl font-bold text-navy md:text-4xl">{r.title}</h1>
+        <h1 className="mt-1 font-serif text-3xl font-bold tracking-tight md:text-4xl">{r.title}</h1>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <div className="flex items-start gap-3 rounded-xl bg-navy p-5 text-paper">
+          <div className="flex items-start gap-3 rounded-xl bg-linear-to-br from-navy to-navy-dark p-5 text-on-navy shadow-lg shadow-navy/20 dark:border dark:border-navy/30 dark:from-navy/20 dark:to-navy/5 dark:text-ink dark:shadow-none">
             <AlertTriangle className="mt-1 h-5 w-5 shrink-0" aria-hidden />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-paper/70">Bottom line</p>
+              <p className="text-xs font-semibold uppercase tracking-wider opacity-70">Bottom line</p>
               <p className="mt-1 text-lg">{r.bottom_line}</p>
             </div>
           </div>
@@ -102,7 +103,7 @@ export default function ReportPage() {
               {r.questions_to_ask.map((q) => <li key={q}>{q}</li>)}
             </ol>
           ) : (
-            <p className="text-sm text-ink/60">None suggested.</p>
+            <p className="text-sm text-ink/55">None suggested.</p>
           )}
         </Card>
 
@@ -126,7 +127,7 @@ export default function ReportPage() {
 
         <Card className="lg:col-span-3">
           <details>
-            <summary className="cursor-pointer font-serif text-xl font-bold text-navy">How this report was made</summary>
+            <summary className="cursor-pointer font-serif text-xl font-bold">How this report was made</summary>
             <div className="mt-4">
               <Diagnostics d={result.diagnostics} />
             </div>
@@ -134,7 +135,7 @@ export default function ReportPage() {
         </Card>
       </div>
 
-      <p className="mt-8 flex items-start gap-2 rounded-lg bg-sand p-4 text-sm text-ink/80">
+      <p className="mt-8 flex items-start gap-2 rounded-xl border border-sand bg-sand/40 p-4 text-sm text-ink/75">
         <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {result.disclaimer}
       </p>
     </div>
